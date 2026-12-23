@@ -1,0 +1,5 @@
+# secrets — never commit
+.env
+# runtime
+collect.log
+__pycache__/

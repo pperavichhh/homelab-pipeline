@@ -1,0 +1,22 @@
+# Fixed project name, so the data volume stays the same whatever folder this lives in.
+name: hl
+
+services:
+  db:
+    image: postgres:17-alpine          # PostgreSQL 17, small Alpine-based image
+    container_name: hl-db
+    restart: unless-stopped            # start again after a reboot
+    environment:
+      POSTGRES_USER: pipeline          # database user
+      POSTGRES_DB: homelab             # database name
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}   # read from .env
+    ports:
+      # host 127.0.0.1:5433 -> container 5432. Local only:
+      # Docker bypasses ufw, so never publish on 0.0.0.0.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - hl-data:/var/lib/postgresql/data   # data survives `docker compose down`
+    mem_limit: 512m
+
+volumes:
+  hl-data:

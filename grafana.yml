@@ -1,0 +1,20 @@
+# Grafana, as an add-on to compose.yml:
+#   docker compose -f compose.yml -f grafana.yml up -d
+# grafana-setup.sh runs this for you and wires up the data source + dashboard.
+services:
+  grafana:
+    image: grafana/grafana-oss:12.4.3
+    container_name: hl-grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    ports:
+      - "127.0.0.1:3001:3000"     # local only; reach it through `tailscale serve`
+    volumes:
+      - hl-grafana:/var/lib/grafana
+    mem_limit: 512m
+
+volumes:
+  hl-grafana:
