@@ -23,3 +23,9 @@
 - Docker port publishing bypasses `ufw`. Bind to `127.0.0.1` unless something must be public.
 - `tailscale serve` = only my devices. `tailscale funnel` = the whole internet. Dashboards use serve.
 - Grafana's first page load can be blank — refresh.
+
+## cron
+- `crontab -e` takes effect on the next minute (log shows `RELOAD`).
+- cron runs commands with /bin/sh, so `~` works, but full paths are clearer.
+- syslog shows UTC (+00:00), journalctl shows local time (+07:00). Same moment.
+- A manual run prints to the terminal; only the cron run writes to collect.log.
